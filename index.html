@@ -39,7 +39,7 @@
     content="Good vibes. Party energy. Whimsical fun."
   />
   <meta
-    name="twitter:image"
+    property="twitter:image"
     content="https://arianmalayery-studio.github.io/wild-wally/images/social-preview.jpg"
   />
   <link rel="icon" type="jpeg" href="./images/moneydog.jpg">
@@ -62,23 +62,94 @@
     }
 
     .whimsy-card {
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(10px);
       border-radius: 1.5rem;
-      border: 3px solid rgba(255, 255, 255, 0.8);
+      border: 3px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
     }
 
     /* Interactive Stage Container around the main image */
+    .wally-stage-wrapper {
+      background: rgba(255, 255, 255, 0.78);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 1.15rem;
+      padding: 0.55rem;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    /* HUD sits cleanly above the photo so it NEVER covers the image on mobile */
+    .stage-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .score-pill {
+      background: #fff;
+      border: 2px solid #ffd166;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.75rem;
+      color: #1f2937;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.2s ease;
+    }
+
+    .score-pill.bump {
+      animation: scoreBump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .stage-actions {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .stage-action-btn {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.25rem 0.7rem;
+      color: #1f2937;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: all 0.2s ease;
+      display: none;
+    }
+
+    .stage-action-btn.store-btn {
+      background: #10b981;
+      border-color: #059669;
+      color: #fff;
+    }
+
+    .stage-action-btn.store-btn:hover {
+      background: #059669;
+      transform: scale(1.04);
+    }
+
+    .stage-action-btn.reset-btn:hover {
+      background: #f8fafc;
+      transform: scale(1.04);
+    }
+
     .wally-stage {
       position: relative;
-      border-radius: 1rem;
+      border-radius: 0.85rem;
       overflow: hidden;
       user-select: none;
     }
 
     .wally-photo {
-      max-height: 380px;
+      max-height: 360px;
       width: 100%;
       object-fit: cover;
       display: block;
@@ -105,7 +176,7 @@
     }
 
     .spawned-entity:hover {
-      transform: translate(-50%, -55%) scale(1.18);
+      transform: translate(-50%, -55%) scale(1.15);
       z-index: 50;
     }
 
@@ -118,101 +189,32 @@
     }
 
     .spawned-icon {
-      font-size: 2.35rem;
+      font-size: 2.15rem;
       line-height: 1;
-      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
       animation: gentleIdleBob 2.6s ease-in-out infinite;
     }
 
     .spawned-label {
-      margin-top: 0.2rem;
+      margin-top: 0.15rem;
       background: rgba(255, 255, 255, 0.92);
       color: #1f2937;
-      font-size: 0.68rem;
+      font-size: 0.65rem;
       font-weight: 700;
-      padding: 0.12rem 0.5rem;
+      padding: 0.1rem 0.45rem;
       border-radius: 999px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
       white-space: nowrap;
       letter-spacing: 0.01em;
     }
 
-    /* Top HUD Controls on Stage */
-    .stage-hud {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      right: 12px;
-      z-index: 60;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      pointer-events: none;
-    }
-
-    .score-pill {
-      pointer-events: auto;
-      background: rgba(255, 255, 255, 0.95);
-      border: 2px solid #ffd166;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      padding: 0.3rem 0.85rem;
-      color: #1f2937;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      transition: transform 0.2s ease;
-    }
-
-    .score-pill.bump {
-      animation: scoreBump 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .stage-actions {
-      pointer-events: auto;
-      display: flex;
-      gap: 0.4rem;
-    }
-
-    .stage-action-btn {
-      background: rgba(255, 255, 255, 0.94);
-      border: 2px solid #fff;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.3rem 0.8rem;
-      color: #1f2937;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
-      transition: all 0.2s ease;
-      display: none;
-    }
-
-    .stage-action-btn.store-btn {
-      background: #10b981;
-      border-color: #a7f3d0;
-      color: #fff;
-    }
-
-    .stage-action-btn.store-btn:hover {
-      background: #059669;
-      transform: scale(1.05);
-    }
-
-    .stage-action-btn.reset-btn:hover {
-      background: #fff;
-      transform: scale(1.05);
-    }
-
     /* Neat Stored Makers Vault */
     .stored-vault {
-      background: rgba(255, 255, 255, 0.72);
+      background: rgba(255, 255, 255, 0.76);
       border: 2px dashed rgba(16, 185, 129, 0.45);
       border-radius: 1rem;
-      padding: 0.85rem 1rem;
-      margin-bottom: 1.5rem;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 1rem;
       transition: all 0.3s ease;
     }
 
@@ -220,8 +222,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.6rem;
-      font-size: 0.82rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.78rem;
       font-weight: 700;
       color: #065f46;
     }
@@ -230,23 +232,23 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.5rem;
-      min-height: 2.2rem;
+      gap: 0.4rem;
+      min-height: 1.8rem;
       align-items: center;
     }
 
     .stored-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       background: #fff;
       border: 1px solid rgba(16, 185, 129, 0.3);
       border-radius: 999px;
-      padding: 0.25rem 0.7rem;
-      font-size: 0.78rem;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #1f2937;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
       transform: none;
       animation: chipPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
@@ -255,14 +257,14 @@
       background: #d1fae5;
       color: #065f46;
       border-radius: 999px;
-      padding: 0.05rem 0.45rem;
-      font-size: 0.7rem;
+      padding: 0.04rem 0.4rem;
+      font-size: 0.68rem;
       font-weight: 800;
     }
 
     @keyframes scoreBump {
       0% { transform: scale(1); }
-      50% { transform: scale(1.22); }
+      50% { transform: scale(1.18); }
       100% { transform: scale(1); }
     }
 
@@ -273,7 +275,7 @@
       }
       65% {
         opacity: 1;
-        transform: translate(-50%, -55%) scale(1.18) rotate(5deg);
+        transform: translate(-50%, -55%) scale(1.15) rotate(5deg);
       }
       100% {
         opacity: 1;
@@ -291,7 +293,7 @@
         transform: translateY(0px) rotate(-2deg);
       }
       50% {
-        transform: translateY(-5px) rotate(2deg);
+        transform: translateY(-4px) rotate(2deg);
       }
     }
 
@@ -301,15 +303,26 @@
       object-fit: cover;
     }
 
+    /* Action Buttons Grid - Compact on Mobile so Stage + Buttons stay visible together */
+    .action-buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
     .whimsy-btn {
       transition: transform 0.15s ease, box-shadow 0.15s ease;
-      font-weight: 600;
+      font-weight: 700;
       border-radius: 50rem;
-      padding: 0.85rem 1.5rem;
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      line-height: 1.25;
     }
 
     .whimsy-btn:hover {
-      transform: translateY(-3px) scale(1.02);
+      transform: translateY(-2px) scale(1.01);
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
     }
 
@@ -322,12 +335,12 @@
       position: fixed;
       pointer-events: none;
       z-index: 9999;
-      font-size: 2rem;
+      font-size: 1.75rem;
       display: inline-flex;
       align-items: center;
-      gap: 0.35rem;
+      gap: 0.3rem;
       filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
-      animation: floatUpAndFade 1.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: floatUpAndFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
       user-select: none;
     }
 
@@ -338,15 +351,15 @@
       }
       15% {
         opacity: 1;
-        transform: translate(-50%, -25px) scale(1.2) rotate(6deg);
+        transform: translate(-50%, -22px) scale(1.15) rotate(6deg);
       }
       50% {
         opacity: 1;
-        transform: translate(-50%, -95px) scale(1.05) rotate(-4deg);
+        transform: translate(-50%, -85px) scale(1.05) rotate(-4deg);
       }
       100% {
         opacity: 0;
-        transform: translate(-50%, -190px) scale(1.3) rotate(8deg);
+        transform: translate(-50%, -165px) scale(1.2) rotate(8deg);
       }
     }
 
@@ -356,8 +369,8 @@
     .tiger-handheld-shell {
       background: linear-gradient(145deg, #2b2d42 0%, #1d1e2c 100%);
       border: 4px solid #8d99ae;
-      border-radius: 1.75rem;
-      padding: 1.4rem 1.25rem 1.6rem;
+      border-radius: 1.5rem;
+      padding: 1.15rem 1rem 1.35rem;
       box-shadow:
         0 18px 40px rgba(0, 0, 0, 0.28),
         inset 0 2px 6px rgba(255, 255, 255, 0.2);
@@ -369,27 +382,29 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.75rem;
-      padding: 0 0.35rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.7rem;
+      padding: 0 0.2rem;
     }
 
     .tiger-logo-badge {
       background: linear-gradient(90deg, #ef233c, #f77f00);
       color: #fff;
       font-weight: 900;
-      font-size: 0.72rem;
-      letter-spacing: 0.12em;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 0.25rem 0.75rem;
+      padding: 0.22rem 0.65rem;
       border-radius: 0.35rem;
       box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
     .tiger-sub-label {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #8d99ae;
+      letter-spacing: 0.06em;
+      color: #cbd5e1;
       text-transform: uppercase;
     }
 
@@ -398,22 +413,22 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.4rem;
+      gap: 0.35rem;
     }
 
     .char-pill {
-      border: 2px solid #4a4e69;
+      border: 1.5px solid #4a4e69;
       background: #22223b;
       border-radius: 999px;
-      padding: 0.32rem 0.8rem;
-      font-size: 0.78rem;
+      padding: 0.28rem 0.7rem;
+      font-size: 0.75rem;
       font-weight: 700;
       color: #e2e8f0;
       cursor: pointer;
       transition: all 0.18s ease;
       display: inline-flex;
       align-items: center;
-      gap: 0.3rem;
+      gap: 0.25rem;
     }
 
     .char-pill:hover {
@@ -425,7 +440,7 @@
       background: #ffd166;
       border-color: #fff;
       color: #1d1e2c;
-      box-shadow: 0 0 12px rgba(255, 209, 102, 0.5);
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.45);
     }
 
     .char-pill.all-crew.active {
@@ -437,21 +452,70 @@
     /* Retro Tiger LCD Bezel & Screen */
     .lcd-bezel {
       background: #14151f;
-      border-radius: 1.1rem;
-      padding: 0.75rem;
+      border-radius: 1rem;
+      padding: 0.55rem;
       border: 3px solid #4a4e69;
       box-shadow: inset 0 4px 12px rgba(0, 0, 0, 0.65);
     }
 
+    /* Clean LCD Telemetry Bar ABOVE the screen so gameplay is 100% unobstructed */
+    .lcd-telemetry-header {
+      background: #9cb086;
+      border-bottom: 2px solid #2b3a1e;
+      border-radius: 0.55rem 0.55rem 0 0;
+      padding: 0.4rem 0.55rem;
+      font-family: "Courier New", Courier, monospace;
+      color: #182212;
+    }
+
+    .lcd-hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: nowrap;
+    }
+
+    .lcd-digit-box {
+      background: rgba(24, 34, 18, 0.14);
+      border: 1.5px solid rgba(24, 34, 18, 0.35);
+      border-radius: 0.3rem;
+      padding: 0.14rem 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: #182212;
+      white-space: nowrap;
+    }
+
+    .lcd-upgrades-row {
+      margin-top: 0.35rem;
+      background: rgba(24, 34, 18, 0.1);
+      padding: 0.16rem 0.45rem;
+      border-radius: 0.3rem;
+      border: 1px dashed rgba(24, 34, 18, 0.3);
+      font-size: 0.66rem;
+      font-weight: 800;
+      color: #182212;
+      text-align: left;
+      white-space: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .lcd-upgrades-row::-webkit-scrollbar {
+      display: none;
+    }
+
     .lcd-screen {
       position: relative;
-      height: 270px;
-      border-radius: 0.75rem;
+      height: 235px;
+      border-radius: 0 0 0.55rem 0.55rem;
       overflow: hidden;
       background: linear-gradient(180deg, #b8c9a3 0%, #c8d6b8 66%, #9cb086 66%, #889c73 100%);
-      box-shadow: inset 0 0 24px rgba(25, 35, 18, 0.32);
+      box-shadow: inset 0 0 20px rgba(25, 35, 18, 0.28);
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
     }
 
     /* Subtle LCD pixel grid overlay */
@@ -465,66 +529,13 @@
       z-index: 30;
     }
 
-    /* LCD Top Digital Readout */
-    .lcd-hud {
-      position: absolute;
-      top: 8px;
-      left: 10px;
-      right: 10px;
-      z-index: 25;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: "Courier New", Courier, monospace;
-      pointer-events: none;
-    }
-
-    .lcd-digit-box {
-      background: rgba(24, 34, 18, 0.14);
-      border: 1.5px solid rgba(24, 34, 18, 0.35);
-      border-radius: 0.35rem;
-      padding: 0.18rem 0.55rem;
-      font-size: 0.76rem;
-      font-weight: 900;
-      color: #182212;
-      letter-spacing: 0.04em;
-    }
-
-    /* Upgrade Inventory Strip inside LCD */
-    .lcd-upgrades-bar {
-      position: absolute;
-      top: 40px;
-      left: 10px;
-      right: 10px;
-      z-index: 25;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      pointer-events: none;
-    }
-
-    .upgrade-slots {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.3rem;
-      background: rgba(24, 34, 18, 0.12);
-      padding: 0.15rem 0.5rem;
-      border-radius: 0.45rem;
-      border: 1px dashed rgba(24, 34, 18, 0.3);
-      font-size: 0.68rem;
-      font-weight: 800;
-      color: #182212;
-      text-align: left;
-    }
-
     /* Scrolling Sidewalk & Road Lines */
     .lcd-road {
       position: absolute;
       bottom: 0;
       left: 0;
       right: 0;
-      height: 30%;
+      height: 28%;
       background: #7c9167;
       border-top: 3px solid #2b3a1e;
       overflow: hidden;
@@ -559,7 +570,7 @@
     .player-cart-entity {
       position: absolute;
       left: 16%;
-      bottom: 24%;
+      bottom: 22%;
       z-index: 20;
       display: flex;
       flex-direction: column;
@@ -568,8 +579,8 @@
     }
 
     .cart-canopy-addon {
-      font-size: 1.15rem;
-      margin-bottom: -6px;
+      font-size: 1.05rem;
+      margin-bottom: -5px;
       display: none;
     }
 
@@ -577,13 +588,13 @@
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      margin-bottom: -9px;
-      font-size: 1.7rem;
+      margin-bottom: -8px;
+      font-size: 1.55rem;
       filter: drop-shadow(1px 2px 0px rgba(24, 34, 18, 0.35));
     }
 
     .cart-riders-row.crew-mode {
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       letter-spacing: -2px;
     }
 
@@ -592,7 +603,7 @@
       align-items: center;
       gap: 2px;
       margin-bottom: -4px;
-      font-size: 0.9rem;
+      font-size: 0.85rem;
     }
 
     .cart-gear-addon {
@@ -606,35 +617,35 @@
     }
 
     .cart-rocket-addon {
-      font-size: 1.1rem;
+      font-size: 1rem;
       margin-right: -4px;
       display: none;
     }
 
     .cart-main-emoji {
-      font-size: 2.55rem;
+      font-size: 2.35rem;
       line-height: 1;
       filter: drop-shadow(2px 3px 0px rgba(24, 34, 18, 0.35));
     }
 
     .cart-boombox-addon {
-      font-size: 1rem;
+      font-size: 0.95rem;
       margin-left: -4px;
       display: none;
     }
 
     .cart-spring-base {
-      font-size: 0.8rem;
+      font-size: 0.75rem;
       font-weight: 900;
       color: #182212;
-      margin-top: -6px;
+      margin-top: -5px;
       letter-spacing: 3px;
     }
 
     /* Scrolling Town Location & Floating Prizes/Upgrades */
     .scrolling-landmark {
       position: absolute;
-      bottom: 28%;
+      bottom: 26%;
       z-index: 12;
       display: flex;
       flex-direction: column;
@@ -644,25 +655,25 @@
     }
 
     .landmark-sprite {
-      font-size: 3.7rem;
+      font-size: 3.2rem;
       line-height: 1;
       filter: drop-shadow(2px 3px 0px rgba(24, 34, 18, 0.3));
       transition: transform 0.25s ease;
     }
 
     .scrolling-landmark.scored .landmark-sprite {
-      transform: scale(1.28) rotate(-5deg);
+      transform: scale(1.24) rotate(-5deg);
     }
 
     .landmark-tag {
       background: #182212;
       color: #c8d6b8;
       font-family: "Courier New", Courier, monospace;
-      font-size: 0.66rem;
+      font-size: 0.62rem;
       font-weight: 900;
-      padding: 0.12rem 0.45rem;
+      padding: 0.1rem 0.4rem;
       border-radius: 0.25rem;
-      margin-top: 0.15rem;
+      margin-top: 0.12rem;
       white-space: nowrap;
       text-transform: uppercase;
     }
@@ -685,11 +696,11 @@
 
     @keyframes pickupPulse {
       0% { transform: translate(-50%, -50%) scale(0.95); }
-      100% { transform: translate(-50%, -58%) scale(1.1); }
+      100% { transform: translate(-50%, -58%) scale(1.08); }
     }
 
     .pickup-icon {
-      font-size: 2rem;
+      font-size: 1.75rem;
       line-height: 1;
       filter: drop-shadow(1px 2px 0px rgba(24, 34, 18, 0.35));
     }
@@ -697,9 +708,9 @@
     .pickup-badge {
       background: rgba(24, 34, 18, 0.88);
       color: #fef08a;
-      font-size: 0.58rem;
+      font-size: 0.55rem;
       font-weight: 800;
-      padding: 0.05rem 0.4rem;
+      padding: 0.04rem 0.35rem;
       border-radius: 999px;
       white-space: nowrap;
     }
@@ -710,12 +721,12 @@
       z-index: 28;
       font-family: "Courier New", Courier, monospace;
       font-weight: 900;
-      font-size: 0.92rem;
+      font-size: 0.82rem;
       color: #182212;
       background: #fef08a;
       border: 2px solid #182212;
-      border-radius: 0.4rem;
-      padding: 0.12rem 0.45rem;
+      border-radius: 0.35rem;
+      padding: 0.1rem 0.4rem;
       pointer-events: none;
       white-space: nowrap;
       animation: lcdCalloutFloat 0.95s ease-out forwards;
@@ -723,8 +734,8 @@
 
     @keyframes lcdCalloutFloat {
       0% { opacity: 0; transform: translate(-50%, 0) scale(0.7); }
-      20% { opacity: 1; transform: translate(-50%, -14px) scale(1.1); }
-      100% { opacity: 0; transform: translate(-50%, -48px) scale(1); }
+      20% { opacity: 1; transform: translate(-50%, -14px) scale(1.08); }
+      100% { opacity: 0; transform: translate(-50%, -44px) scale(1); }
     }
 
     /* Physical Tiger Handheld Deck Controls */
@@ -732,24 +743,24 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      margin-top: 1rem;
-      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
     }
 
     .big-bounce-btn {
-      flex: 1 1 210px;
+      flex: 1 1 auto;
       background: radial-gradient(circle at 30% 30%, #ff595e, #d90429);
-      border: 4px solid #ffd166;
+      border: 3.5px solid #ffd166;
       border-radius: 999px;
       color: #fff;
-      font-size: 1.15rem;
+      font-size: 1.05rem;
       font-weight: 900;
-      letter-spacing: 0.06em;
-      padding: 0.85rem 1.5rem;
-      box-shadow: 0 7px 0 #8d0801, 0 12px 20px rgba(0, 0, 0, 0.4);
+      letter-spacing: 0.05em;
+      padding: 0.78rem 1.1rem;
+      box-shadow: 0 6px 0 #8d0801, 0 10px 16px rgba(0, 0, 0, 0.4);
       transition: transform 0.08s ease, box-shadow 0.08s ease;
       text-transform: uppercase;
+      touch-action: manipulation;
     }
 
     .big-bounce-btn:hover {
@@ -758,20 +769,22 @@
 
     .big-bounce-btn:active,
     .big-bounce-btn.pressed {
-      transform: translateY(5px);
-      box-shadow: 0 2px 0 #8d0801, 0 5px 10px rgba(0, 0, 0, 0.35);
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #8d0801, 0 4px 8px rgba(0, 0, 0, 0.35);
     }
 
     .tiger-mini-btn {
+      flex: 0 0 auto;
       background: #4a4e69;
       border: 2px solid #8d99ae;
       border-radius: 999px;
       color: #fff;
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      padding: 0.5rem 0.95rem;
+      padding: 0.48rem 0.78rem;
       box-shadow: 0 4px 0 #22223b;
       transition: transform 0.08s ease;
+      touch-action: manipulation;
     }
 
     .tiger-mini-btn:active {
@@ -784,16 +797,16 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 0.3rem;
-      margin-top: 0.9rem;
+      gap: 0.28rem;
+      margin-top: 0.85rem;
     }
 
     .route-chip {
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 999px;
-      padding: 0.18rem 0.55rem;
-      font-size: 0.68rem;
+      padding: 0.16rem 0.5rem;
+      font-size: 0.66rem;
       font-weight: 700;
       color: #cbd5e1;
       transition: all 0.25s ease;
@@ -805,28 +818,173 @@
       color: #064e3b;
       box-shadow: 0 0 8px rgba(6, 214, 160, 0.4);
     }
+
+    /* ==========================================
+       MOBILE VIEWPORT OPTIMIZATIONS (<= 576px)
+       ========================================== */
+    @media (max-width: 576px) {
+      body {
+        padding: 0.45rem !important;
+        align-items: flex-start;
+      }
+
+      .whimsy-card {
+        border-radius: 1.15rem;
+        padding: 0.9rem 0.75rem !important;
+      }
+
+      .whimsy-card .card-body {
+        padding: 0.25rem !important;
+      }
+
+      .hero-title {
+        font-size: 1.15rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 0.65rem !important;
+      }
+
+      /* Keep the party photo crisp and compact so buttons stay visible in the same viewport */
+      .wally-photo {
+        max-height: 195px;
+      }
+
+      /* Proportional mobile sizing for spawned prizes & labels on the photo */
+      .spawned-icon {
+        font-size: 1.35rem;
+      }
+
+      .spawned-label {
+        font-size: 0.52rem;
+        padding: 0.06rem 0.34rem;
+        margin-top: 0.08rem;
+      }
+
+      .stored-vault {
+        padding: 0.45rem 0.6rem;
+        margin-bottom: 0.65rem;
+      }
+
+      .stored-vault-header {
+        font-size: 0.72rem;
+        margin-bottom: 0.25rem;
+      }
+
+      .stored-grid {
+        min-height: 1.4rem;
+      }
+
+      .prompt-helper-text {
+        font-size: 0.78rem;
+        margin-bottom: 0.55rem !important;
+      }
+
+      /* Compact 2-column grid for the 5 energy buttons so user sees photo + buttons together */
+      .action-buttons-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.45rem;
+      }
+
+      .action-buttons-grid .whimsy-btn:last-child {
+        grid-column: span 2;
+      }
+
+      .whimsy-btn {
+        font-size: 0.78rem;
+        padding: 0.55rem 0.65rem;
+        border-radius: 0.85rem;
+      }
+
+      /* Cart Bounce Mobile Refinements */
+      .tiger-handheld-shell {
+        padding: 0.85rem 0.65rem 1rem;
+        border-radius: 1.25rem;
+      }
+
+      .tiger-brand-bar {
+        justify-content: center;
+        text-align: center;
+      }
+
+      .char-pill {
+        font-size: 0.7rem;
+        padding: 0.24rem 0.55rem;
+      }
+
+      .lcd-digit-box {
+        font-size: 0.65rem;
+        padding: 0.12rem 0.35rem;
+      }
+
+      .lcd-screen {
+        height: 205px;
+      }
+
+      .player-cart-entity {
+        left: 14%;
+        bottom: 22%;
+      }
+
+      .cart-main-emoji {
+        font-size: 2rem;
+      }
+
+      .cart-riders-row {
+        font-size: 1.32rem;
+      }
+
+      .cart-riders-row.crew-mode {
+        font-size: 0.98rem;
+      }
+
+      .landmark-sprite {
+        font-size: 2.55rem;
+      }
+
+      .landmark-tag {
+        font-size: 0.56rem;
+        padding: 0.08rem 0.32rem;
+      }
+
+      .pickup-icon {
+        font-size: 1.45rem;
+      }
+
+      .pickup-badge {
+        font-size: 0.5rem;
+      }
+
+      .big-bounce-btn {
+        font-size: 0.95rem;
+        padding: 0.7rem 0.8rem;
+      }
+
+      .tiger-mini-btn {
+        font-size: 0.68rem;
+        padding: 0.45rem 0.62rem;
+      }
+    }
   </style>
 </head>
 <body class="p-3 py-4">
-  <main class="container">
+  <main class="container px-1 px-sm-3">
     <div class="row justify-content-center">
       <div class="col-12 col-md-10 col-lg-8">
         <div class="card whimsy-card p-4 p-md-5 text-center">
           <div class="card-body">
-            <span class="badge rounded-pill text-bg-warning mb-3 px-3 py-2 fs-6 shadow-sm">
-              ✨ Welcome to Ferrari Harley's ✨
+            <span class="badge rounded-pill text-bg-warning mb-2 mb-sm-3 px-3 py-1 py-sm-2 fs-6 shadow-sm">
+              ✨ Welcome to Wild Wally's ✨
             </span>
 
-            <h1 class="display-6 fw-bold text-dark mb-4 lh-base">
+            <h1 class="display-6 fw-bold text-dark mb-3 mb-sm-4 lh-base hero-title">
               Are you fun for no reason, with no benz and no fishes? Come to Ferrari Harley's and get bouncy..
             </h1>
 
-            <!-- Party image placed directly under the heading with interactive spawn stage -->
-            <div class="mb-3 wally-stage shadow border border-3 border-white">
+            <!-- Party image with top external HUD bar so buttons never cover the image -->
+            <div class="mb-2 mb-sm-3 wally-stage-wrapper">
               <div class="stage-hud">
                 <div id="scorePill" class="score-pill" title="Total Store Makers neatly stored and scored">
                   <span>🏆 Store Makers Scored:</span>
-                  <span id="storeScoreCount" class="text-success fs-6">0</span>
+                  <span id="storeScoreCount" class="text-success">0</span>
                 </div>
 
                 <div class="stage-actions">
@@ -849,12 +1007,14 @@
                 </div>
               </div>
 
-              <img
-                src="./images/wild-wally.png"
-                alt="Man in a hat and flower lei shaking maracas at a Ferrari Harley's party with a golden retriever and a goat in party hats and a robot"
-                class="img-fluid wally-photo"
-              />
-              <div id="stageOverlay" class="stage-overlay"></div>
+              <div class="wally-stage shadow-sm border border-2 border-white">
+                <img
+                  src="./images/wild-wally.png"
+                  alt="Man in a hat and flower lei shaking maracas at a Ferrari Harley's party with a golden retriever and a goat in party hats and a robot"
+                  class="img-fluid wally-photo"
+                />
+                <div id="stageOverlay" class="stage-overlay"></div>
+              </div>
             </div>
 
             <!-- Neat Stored Makers Vault -->
@@ -872,19 +1032,19 @@
               </div>
               <div id="storedGrid" class="stored-grid">
                 <span id="emptyVaultHint" class="text-muted small">
-                  Spawn items below, then click <strong>Store Neatly</strong> (or click a pop-up) to score!
+                  Spawn items below, then click <strong>Store Neatly</strong> (or tap a pop-up) to score!
                 </span>
               </div>
             </div>
 
-            <p class="text-muted mb-4">
+            <p class="text-muted mb-3 prompt-helper-text">
               Press any button below to unleash good energy &amp; add lively treasures to the scene:
             </p>
 
-            <div class="d-grid gap-3 col-12 col-sm-10 col-md-8 mx-auto">
+            <div class="action-buttons-grid">
               <button
                 type="button"
-                class="btn btn-primary btn-lg whimsy-btn"
+                class="btn btn-primary whimsy-btn"
                 data-sound="dreams"
               >
                 🌟 Make my dreams come true
@@ -892,7 +1052,7 @@
 
               <button
                 type="button"
-                class="btn btn-success btn-lg whimsy-btn"
+                class="btn btn-success whimsy-btn"
                 data-sound="vibes"
               >
                 🌈 Make good vibes frequently
@@ -900,7 +1060,7 @@
 
               <button
                 type="button"
-                class="btn btn-danger btn-lg whimsy-btn"
+                class="btn btn-danger whimsy-btn"
                 data-sound="party"
               >
                 🎉 Press to Party
@@ -908,7 +1068,7 @@
 
               <button
                 type="button"
-                class="btn btn-info text-white btn-lg whimsy-btn"
+                class="btn btn-info text-white whimsy-btn"
                 data-sound="rhythm"
               >
                 🎵 Cleanse the Spirt, Love with Rhythm
@@ -916,7 +1076,7 @@
 
               <button
                 type="button"
-                class="btn btn-warning btn-lg whimsy-btn"
+                class="btn btn-warning whimsy-btn"
                 data-sound="good"
               >
                 💛 Be good
@@ -924,11 +1084,11 @@
             </div>
 
             <!-- Before & After Bouncy Cart Buttons Section -->
-            <hr class="my-5 border-secondary-subtle" />
+            <hr class="my-4 my-sm-5 border-secondary-subtle" />
 
-            <div class="row g-4">
+            <div class="row g-3 g-sm-4">
               <div class="col-12 col-md-6">
-                <h2 class="h5 fw-bold text-dark mb-3">
+                <h2 class="h5 fw-bold text-dark mb-2 mb-sm-3">
                   Before Bouncy Cart Buttons
                 </h2>
                 <img
@@ -939,7 +1099,7 @@
               </div>
 
               <div class="col-12 col-md-6">
-                <h2 class="h5 fw-bold text-dark mb-3">
+                <h2 class="h5 fw-bold text-dark mb-2 mb-sm-3">
                   After Bouncy Cart Buttons
                 </h2>
                 <img
@@ -953,11 +1113,11 @@
             <!-- ==========================================
                  CART BOUNCE - TIGER HANDHELD LCD EDITION
                  ========================================== -->
-            <hr class="my-5 border-secondary-subtle" />
+            <hr class="my-4 my-sm-5 border-secondary-subtle" />
 
             <section id="cartBounceGame" class="tiger-handheld-shell text-center">
               <div class="tiger-brand-bar">
-                <span class="tiger-logo-badge">BUCK LION LCD</span>
+                <span class="tiger-logo-badge">TIGER ELECTRONIC LCD</span>
                 <span class="tiger-sub-label">FERRARI HARLEY'S • CART BOUNCE</span>
               </div>
 
@@ -980,11 +1140,10 @@
                 </button>
               </div>
 
-              <!-- Retro LCD Screen -->
+              <!-- Retro LCD Bezel with Separated Top Telemetry Bar -->
               <div class="lcd-bezel">
-                <div id="lcdScreen" class="lcd-screen" title="Click or press BOUNCE (Spacebar) to leap for prizes & bounce through town locations!">
-                  <!-- Top Digital Score & Locations Cleared -->
-                  <div class="lcd-hud">
+                <div class="lcd-telemetry-header">
+                  <div class="lcd-hud-row">
                     <div class="lcd-digit-box" id="lcdScoreReadout">
                       SCORE: 0000
                     </div>
@@ -995,14 +1154,12 @@
                       PRIZES: 0
                     </div>
                   </div>
-
-                  <!-- Active Upgrades Strip -->
-                  <div class="lcd-upgrades-bar">
-                    <div class="upgrade-slots" id="upgradeSlotsDisplay">
-                      UPGRADES: Bounce for upgrade crates!
-                    </div>
+                  <div class="lcd-upgrades-row" id="upgradeSlotsDisplay">
+                    UPGRADES: Bounce for upgrade crates!
                   </div>
+                </div>
 
+                <div id="lcdScreen" class="lcd-screen" title="Tap or press BOUNCE (Spacebar) to leap for prizes & bounce through town locations!">
                   <!-- Dynamic Entities Layer (Buildings & Floating Prizes) -->
                   <div id="lcdEntitiesLayer"></div>
 
@@ -1162,9 +1319,9 @@
       const el = document.createElement("div");
       el.className = "floating-reward";
 
-      const randomOffsetX = (Math.random() - 0.5) * 60;
+      const randomOffsetX = (Math.random() - 0.5) * 40;
       const startX = rect.left + rect.width / 2 + randomOffsetX;
-      const startY = rect.top + 8;
+      const startY = rect.top + 6;
 
       el.style.left = `${startX}px`;
       el.style.top = `${startY}px`;
@@ -1218,13 +1375,14 @@
       ]
     };
 
+    // Well-spaced slots framing the center crew so they stay clearly visible even on small screens
     const neatSlots = [
-      { x: 14, y: 28 }, { x: 86, y: 28 },
-      { x: 16, y: 76 }, { x: 84, y: 76 },
-      { x: 30, y: 24 }, { x: 70, y: 24 },
-      { x: 28, y: 80 }, { x: 72, y: 80 },
-      { x: 12, y: 52 }, { x: 88, y: 52 },
-      { x: 50, y: 22 }, { x: 50, y: 82 }
+      { x: 15, y: 22 }, { x: 85, y: 22 },
+      { x: 16, y: 78 }, { x: 84, y: 78 },
+      { x: 32, y: 18 }, { x: 68, y: 18 },
+      { x: 30, y: 82 }, { x: 70, y: 82 },
+      { x: 13, y: 50 }, { x: 87, y: 50 },
+      { x: 50, y: 16 }, { x: 50, y: 84 }
     ];
 
     const categoryCounters = { dreams: 0, vibes: 0, party: 0, rhythm: 0, good: 0 };
@@ -1329,8 +1487,8 @@
       const slot = neatSlots[slotIndex % neatSlots.length];
       slotIndex++;
 
-      const jitterX = (Math.random() - 0.5) * 4;
-      const jitterY = (Math.random() - 0.5) * 4;
+      const jitterX = (Math.random() - 0.5) * 3;
+      const jitterY = (Math.random() - 0.5) * 3;
 
       const entity = document.createElement("div");
       entity.className = "spawned-entity";
@@ -1338,7 +1496,7 @@
       entity.style.top = `${slot.y + jitterY}%`;
       entity.dataset.icon = chosen.icon;
       entity.dataset.label = chosen.label;
-      entity.title = "Click to neatly store & score!";
+      entity.title = "Tap to neatly store & score!";
 
       entity.innerHTML = `
         <span class="spawned-icon">${chosen.icon}</span>
@@ -1490,7 +1648,6 @@
         upgradeSlotsDisplay.textContent = `UPGRADES: ${list}`;
       }
 
-      // Show visual cart upgrades on the cart rig
       cartCanopyAddon.style.display = unlockedUpgrades.has("canopy") ? "block" : "none";
       cartShirtAddon.style.display = unlockedUpgrades.has("shirt") ? "inline" : "none";
       cartPantsAddon.style.display = unlockedUpgrades.has("pants") ? "inline" : "none";
@@ -1510,10 +1667,12 @@
     }
 
     function showLcdCallout(xPct, yPx, text) {
+      const clampedX = Math.max(24, Math.min(76, xPct));
+      const clampedY = Math.min(165, yPx);
       const tag = document.createElement("div");
       tag.className = "lcd-popup-callout";
-      tag.style.left = `${xPct}%`;
-      tag.style.bottom = `${yPx}px`;
+      tag.style.left = `${clampedX}%`;
+      tag.style.bottom = `${clampedY}px`;
       tag.textContent = text;
       lcdScreen.appendChild(tag);
       tag.addEventListener("animationend", () => tag.remove());
@@ -1524,7 +1683,6 @@
       const locData = townLocations[locIdx];
       locationCursor++;
 
-      // 1. Spawn the scrolling Town Location landmark on the sidewalk
       const locEl = document.createElement("div");
       locEl.className = "scrolling-landmark";
       locEl.style.left = "112%";
@@ -1544,16 +1702,16 @@
         el: locEl
       });
 
-      // 2. Spawn an upgrade crate every 2nd wave while locked upgrades remain, otherwise cycle through all neat prizes
       const lockedList = cartUpgrades.filter((u) => !unlockedUpgrades.has(u.id));
       const spawnUpgrade = lockedList.length > 0 && locationCursor % 2 === 0;
+      const isCompactMobile = window.innerWidth <= 576;
 
       if (spawnUpgrade) {
         const upg = lockedList[0];
         const upgEl = document.createElement("div");
         upgEl.className = "floating-pickup";
         upgEl.style.left = "96%";
-        upgEl.style.bottom = "128px";
+        upgEl.style.bottom = isCompactMobile ? "112px" : "128px";
         upgEl.innerHTML = `
           <span class="pickup-icon">${upg.icon}</span>
           <span class="pickup-badge">UPGRADE: ${upg.name}</span>
@@ -1563,7 +1721,7 @@
         activeObjects.push({
           type: "upgrade",
           x: 96,
-          y: 115,
+          y: isCompactMobile ? 88 : 110,
           data: upg,
           collected: false,
           el: upgEl
@@ -1571,11 +1729,13 @@
       } else {
         const prize = neatPrizes[prizeCursor % neatPrizes.length];
         prizeCursor++;
-        const prizeHeight = 82 + Math.floor(Math.random() * 44);
+        const prizeHeight = isCompactMobile
+          ? 64 + Math.floor(Math.random() * 32)
+          : 82 + Math.floor(Math.random() * 44);
         const prizeEl = document.createElement("div");
         prizeEl.className = "floating-pickup";
         prizeEl.style.left = "96%";
-        prizeEl.style.bottom = `${prizeHeight + 48}px`;
+        prizeEl.style.bottom = `${prizeHeight + (isCompactMobile ? 38 : 48)}px`;
         prizeEl.innerHTML = `
           <span class="pickup-icon">${prize.icon}</span>
           <span class="pickup-badge">${prize.label}</span>
@@ -1599,17 +1759,20 @@
       tigerBounceBtn.classList.add("pressed");
       setTimeout(() => tigerBounceBtn.classList.remove("pressed"), 110);
 
-      const jumpPower = unlockedUpgrades.has("springs") ? 13.8 : 11.4;
+      const isCompactMobile = window.innerWidth <= 576;
+      const baseJump = isCompactMobile ? 10.2 : 11.4;
+      const springJump = isCompactMobile ? 12.0 : 13.8;
+      const jumpPower = unlockedUpgrades.has("springs") ? springJump : baseJump;
+
       if (!isAirborne || cartY < 28) {
         cartVy = jumpPower;
         isAirborne = true;
         playCoolSound("boing");
       }
 
-      // Check if player bounced right in front of an un-scored Town Location
       activeObjects.forEach((obj) => {
         if (obj.type === "location" && !obj.collected) {
-          if (obj.x >= 4 && obj.x <= 34) {
+          if (obj.x >= 4 && obj.x <= 36) {
             obj.collected = true;
             obj.el.classList.add("scored");
             clearedLocationIndices.add(obj.idx);
@@ -1619,7 +1782,7 @@
             lcdScore += pts;
 
             playChaChingSound();
-            showLcdCallout(obj.x, 125, `CHA-CHING! +${pts}`);
+            showLcdCallout(obj.x, isCompactMobile ? 105 : 125, `CHA-CHING! +${pts}`);
 
             const completeMsg =
               clearedLocationIndices.size === townLocations.length
@@ -1634,7 +1797,6 @@
       });
     }
 
-    // Main 60fps Cruising & Collision Loop
     let lastFrameTime = performance.now();
 
     function gameLoop(now) {
@@ -1653,12 +1815,15 @@
           }
         }
 
-        const baseBottomPct = 24;
+        const baseBottomPct = 22;
         const tiltDeg = isAirborne ? Math.max(-16, Math.min(16, -cartVy * 1.4)) : 0;
         playerCartEntity.style.bottom = `calc(${baseBottomPct}% + ${cartY}px)`;
         playerCartEntity.style.transform = `rotate(${tiltDeg}deg)`;
 
-        const cruiseSpeed = (unlockedUpgrades.has("rocket") ? 0.58 : 0.44) * dt;
+        const isCompactMobile = window.innerWidth <= 576;
+        const baseSpeed = isCompactMobile ? 0.52 : 0.44;
+        const rocketSpeed = isCompactMobile ? 0.66 : 0.58;
+        const cruiseSpeed = (unlockedUpgrades.has("rocket") ? rocketSpeed : baseSpeed) * dt;
 
         spawnTimer += cruiseSpeed;
         if (spawnTimer >= 58) {
@@ -1666,16 +1831,18 @@
           spawnNextWave();
         }
 
+        const playerX = isCompactMobile ? 14 : 16;
+
         for (let i = activeObjects.length - 1; i >= 0; i--) {
           const obj = activeObjects[i];
           obj.x -= cruiseSpeed;
           obj.el.style.left = `${obj.x}%`;
 
           if (!obj.collected && (obj.type === "prize" || obj.type === "upgrade")) {
-            const dx = Math.abs(obj.x - 16);
+            const dx = Math.abs(obj.x - playerX);
             const dy = Math.abs(cartY - obj.y);
 
-            if (dx < 8.5 && dy < 42) {
+            if (dx < 9.5 && dy < 44) {
               obj.collected = true;
               obj.el.remove();
 
@@ -1683,13 +1850,13 @@
                 prizesCollected++;
                 lcdScore += obj.data.points;
                 playCoolSound("prize");
-                showLcdCallout(18, cartY + 95, `${obj.data.icon} ${obj.data.label}!`);
+                showLcdCallout(playerX + 4, cartY + 80, `${obj.data.icon} ${obj.data.label}!`);
                 lcdStatusTicker.innerHTML = `✨ Snatched neat prize <strong>${obj.data.icon} ${obj.data.label}</strong>!`;
               } else if (obj.type === "upgrade") {
                 unlockedUpgrades.add(obj.data.id);
                 lcdScore += 200;
                 playCoolSound("upgrade");
-                showLcdCallout(18, cartY + 105, `${obj.data.icon} ${obj.data.name}!`);
+                showLcdCallout(playerX + 4, cartY + 90, `${obj.data.icon} ${obj.data.name}!`);
                 lcdStatusTicker.innerHTML = `🚀 <strong>CART UPGRADE UNLOCKED:</strong> ${obj.data.icon} <strong>${obj.data.name}</strong> equipped!`;
               }
 
@@ -1709,7 +1876,6 @@
       requestAnimationFrame(gameLoop);
     }
 
-    // Character Pill Selection
     document.querySelectorAll(".char-pill").forEach((pill) => {
       pill.addEventListener("click", () => {
         document.querySelectorAll(".char-pill").forEach((p) => p.classList.remove("active"));
@@ -1725,7 +1891,6 @@
       });
     });
 
-    // Bounce Triggers
     tigerBounceBtn.addEventListener("click", triggerPlayerBounce);
     lcdScreen.addEventListener("click", triggerPlayerBounce);
 
@@ -1736,14 +1901,12 @@
       }
     });
 
-    // Pause / Resume
     togglePauseBtn.addEventListener("click", () => {
       isPaused = !isPaused;
       togglePauseBtn.textContent = isPaused ? "▶️ Resume" : "⏸️ Pause";
       lcdRoadScroll.classList.toggle("paused", isPaused);
     });
 
-    // Reset Handheld Game
     resetLcdGameBtn.addEventListener("click", () => {
       lcdScore = 0;
       prizesCollected = 0;
@@ -1764,7 +1927,6 @@
       lcdStatusTicker.innerHTML = `🔄 Game reset! Cruise &amp; hit <strong>BOUNCE</strong> for prizes, upgrades, and <em>Cha-Ching!</em> stops!`;
     });
 
-    // Initialize LCD Game
     updateLcdHud();
     renderTownChecklist();
     spawnNextWave();
