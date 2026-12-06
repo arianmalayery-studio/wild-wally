@@ -148,6 +148,17 @@
       user-select: none;
     }
 
+    .wally-photo,
+    .before-after-photo {
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .wally-photo:hover,
+    .before-after-photo:hover {
+      transform: scale(1.01);
+    }
+
     .wally-photo {
       max-height: 360px;
       width: 100%;
@@ -303,6 +314,25 @@
       object-fit: cover;
     }
 
+    /* Image Lightbox Modal Styling */
+    .lightbox-modal-content {
+      background: rgba(20, 22, 34, 0.94);
+      backdrop-filter: blur(12px);
+      border: 3px solid #ffd166;
+      border-radius: 1.25rem;
+      color: #fff;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .lightbox-img {
+      max-height: 76vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border-radius: 0.85rem;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+    }
+
     /* Action Buttons Grid - Compact on Mobile so Stage + Buttons stay visible together */
     .action-buttons-grid {
       display: grid;
@@ -364,7 +394,7 @@
     }
 
     /* ==========================================
-       PAPERBOY TIGER HANDHELD CART BOUNCE GAME
+       PAPERBOY BUCK LION HANDHELD CART BOUNCE GAME
        ========================================== */
     .tiger-handheld-shell {
       background: linear-gradient(145deg, #2b2d42 0%, #1d1e2c 100%);
@@ -449,7 +479,7 @@
       color: #1d1e2c;
     }
 
-    /* Retro Tiger LCD Bezel & Screen */
+    /* Retro Buck Lion LCD Bezel & Screen */
     .lcd-bezel {
       background: #14151f;
       border-radius: 1rem;
@@ -738,7 +768,7 @@
       100% { opacity: 0; transform: translate(-50%, -44px) scale(1); }
     }
 
-    /* Physical Tiger Handheld Deck Controls */
+    /* Physical Buck Lion Handheld Deck Controls */
     .tiger-controls-deck {
       display: flex;
       align-items: center;
@@ -972,7 +1002,7 @@
         <div class="card whimsy-card p-4 p-md-5 text-center">
           <div class="card-body">
             <span class="badge rounded-pill text-bg-warning mb-2 mb-sm-3 px-3 py-1 py-sm-2 fs-6 shadow-sm">
-              ✨ Welcome to Wild Wally's ✨
+              ✨ Welcome to Ferrari Harley's ✨
             </span>
 
             <h1 class="display-6 fw-bold text-dark mb-3 mb-sm-4 lh-base hero-title">
@@ -1011,7 +1041,9 @@
                 <img
                   src="./images/wild-wally.png"
                   alt="Man in a hat and flower lei shaking maracas at a Ferrari Harley's party with a golden retriever and a goat in party hats and a robot"
-                  class="img-fluid wally-photo"
+                  class="img-fluid wally-photo zoomable-photo"
+                  data-caption="Wild Wally & the Ferrari Harley's Party Crew"
+                  title="Click to view full image"
                 />
                 <div id="stageOverlay" class="stage-overlay"></div>
               </div>
@@ -1094,7 +1126,9 @@
                 <img
                   src="./images/ferrari-harley-before.jpg"
                   alt="Before Bouncy Cart Buttons"
-                  class="img-fluid rounded-4 shadow border border-3 border-white before-after-photo"
+                  class="img-fluid rounded-4 shadow border border-3 border-white before-after-photo zoomable-photo"
+                  data-caption="Before Bouncy Cart Buttons"
+                  title="Click to view full image"
                 />
               </div>
 
@@ -1105,19 +1139,21 @@
                 <img
                   src="./images/ferrari-harley-after.jpg"
                   alt="After Bouncy Cart Buttons"
-                  class="img-fluid rounded-4 shadow border border-3 border-white before-after-photo"
+                  class="img-fluid rounded-4 shadow border border-3 border-white before-after-photo zoomable-photo"
+                  data-caption="After Bouncy Cart Buttons"
+                  title="Click to view full image"
                 />
               </div>
             </div>
 
             <!-- ==========================================
-                 CART BOUNCE - TIGER HANDHELD LCD EDITION
+                 CART BOUNCE - BUCK LION HANDHELD LCD EDITION
                  ========================================== -->
             <hr class="my-4 my-sm-5 border-secondary-subtle" />
 
             <section id="cartBounceGame" class="tiger-handheld-shell text-center">
               <div class="tiger-brand-bar">
-                <span class="tiger-logo-badge">TIGER ELECTRONIC LCD</span>
+                <span class="tiger-logo-badge">BUCK LION LCD</span>
                 <span class="tiger-sub-label">FERRARI HARLEY'S • CART BOUNCE</span>
               </div>
 
@@ -1140,7 +1176,7 @@
                 </button>
               </div>
 
-              <!-- Retro LCD Bezel with Separated Top Telemetry Bar -->
+              <!-- Retro Buck Lion LCD Bezel with Separated Top Telemetry Bar -->
               <div class="lcd-bezel">
                 <div class="lcd-telemetry-header">
                   <div class="lcd-hud-row">
@@ -1215,6 +1251,23 @@
       </div>
     </div>
   </main>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal fade" id="imageLightboxModal" tabindex="-1" aria-labelledby="imageLightboxLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content lightbox-modal-content">
+        <div class="modal-header border-secondary-subtle py-2 px-3">
+          <h5 class="modal-title fw-bold fs-6 text-warning" id="imageLightboxLabel">
+            ✨ Ferrari Harley's Gallery View
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center p-2 p-sm-3">
+          <img id="lightboxPreviewImg" src="" alt="Expanded view" class="lightbox-img shadow-lg" />
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- Bootstrap 5 JS Bundle -->
   <script
@@ -1335,6 +1388,24 @@
     }
 
     // ==========================================
+    // CLICKABLE LIGHTBOX FOR ALL PHOTOS
+    // ==========================================
+    const lightboxModalEl = document.getElementById("imageLightboxModal");
+    const lightboxModal = new bootstrap.Modal(lightboxModalEl);
+    const lightboxPreviewImg = document.getElementById("lightboxPreviewImg");
+    const imageLightboxLabel = document.getElementById("imageLightboxLabel");
+
+    document.querySelectorAll(".zoomable-photo").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxPreviewImg.src = img.src;
+        lightboxPreviewImg.alt = img.alt;
+        imageLightboxLabel.textContent = `✨ ${img.dataset.caption || img.alt}`;
+        playCoolSound("good");
+        lightboxModal.show();
+      });
+    });
+
+    // ==========================================
     // TOP STAGE & STORE MAKERS LOGIC
     // ==========================================
     const stageCatalog = {
@@ -1343,35 +1414,49 @@
         { icon: "🏰", label: "Dream Palace" },
         { icon: "👑", label: "Golden Crown" },
         { icon: "💎", label: "Pure Gem" },
-        { icon: "🏆", label: "Grand Trophy" }
+        { icon: "🏆", label: "Grand Trophy" },
+        { icon: "📇", label: "Golden Holodex" },
+        { icon: "🏛️", label: "Elysium Landlord" },
+        { icon: "🏅", label: "Salesman of the Month" }
       ],
       vibes: [
         { icon: "🌈", label: "Rainbow Arch" },
         { icon: "⛲", label: "Joy Fountain" },
         { icon: "🌴", label: "Island Breeze" },
         { icon: "🎈", label: "Sky Balloon" },
-        { icon: "🌻", label: "Sun Bloom" }
+        { icon: "🌻", label: "Sun Bloom" },
+        { icon: "✨", label: "Shangri-La Shine" },
+        { icon: "🖼️", label: "Fertile Framer" },
+        { icon: "✔️", label: "Checki Swoosh" }
       ],
       party: [
         { icon: "🪩", label: "Disco Sphere" },
         { icon: "🕺", label: "Groove Master" },
         { icon: "🐐", label: "Party Goat" },
         { icon: "🐕", label: "Golden DJ" },
-        { icon: "🎪", label: "Wonder Tent" }
+        { icon: "🎪", label: "Wonder Tent" },
+        { icon: "🎢", label: "Heaven Thrilliams" },
+        { icon: "😂", label: "Giggle Tickles" },
+        { icon: "👖", label: "Clean Thunderpants" }
       ],
       rhythm: [
         { icon: "🪇", label: "Wally Maracas" },
         { icon: "🎷", label: "Soul Sax" },
         { icon: "🎸", label: "Rhythm Riff" },
         { icon: "🥁", label: "Heartbeat Drum" },
-        { icon: "🎶", label: "Pure Harmony" }
+        { icon: "🎶", label: "Pure Harmony" },
+        { icon: "🎛️", label: "Light Sound Swiss" },
+        { icon: "🧠", label: "Nootropic Thunder" },
+        { icon: "🏋️", label: "Jog Lift" }
       ],
       good: [
         { icon: "🤖", label: "Helpful Bot" },
         { icon: "🏛️", label: "Hall of Kindness" },
         { icon: "💛", label: "Golden Heart" },
         { icon: "🕊️", label: "Peace Dove" },
-        { icon: "🌞", label: "Radiant Spirit" }
+        { icon: "🌞", label: "Radiant Spirit" },
+        { icon: "🐶", label: "Puppy Pet" },
+        { icon: "🛠️", label: "Tool Type" }
       ]
     };
 
@@ -1503,7 +1588,8 @@
         <span class="spawned-label">${chosen.label}</span>
       `;
 
-      entity.addEventListener("click", () => {
+      entity.addEventListener("click", (e) => {
+        e.stopPropagation();
         playCoolSound("score");
         storeSingleEntity(entity);
       });
@@ -1539,7 +1625,7 @@
     });
 
     // ==========================================
-    // PAPERBOY TIGER HANDHELD CART BOUNCE ENGINE
+    // PAPERBOY BUCK LION HANDHELD CART BOUNCE ENGINE
     // ==========================================
     const characters = {
       wally: { name: "Wild Wally", icons: "🤠", isCrew: false },
